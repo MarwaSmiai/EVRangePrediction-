@@ -1,0 +1,77 @@
+VERSION ""
+
+NS_ : 
+    CM_
+    BA_DEF_
+    BA_
+    BA_DEF_DEF_
+
+BS_:
+
+BU_:
+
+BO_ 2147483648 vesc_rt4_part1 : 8 Vector__XXX
+ SG_ ELV         : 0|8   @1+ (1,0) [-180|500] "m"     Vector__XXX
+ SG_ SPEED       : 8|8   @1+ (1,0) [0|150]   "km/h"  Vector__XXX
+ SG_ GIDS        : 16|16 @1+ (1,0) [0|40000] "units" Vector__XXX
+ SG_ SOC_SIM     : 32|8  @1+ (1,0) [0|100]   "%"     Vector__XXX
+ SG_ AHR         : 40|8  @1+ (1,0) [0|200]   "Ah"    Vector__XXX
+ SG_ PACKVOLTS   : 48|16 @1+ (1,0) [0|500]   "V"     Vector__XXX
+
+BO_ 2147483649 vesc_rt4_part2 : 8 Vector__XXX
+ SG_ PACKAMPS     : 0|8  @1+ (1,0) [0|200]   "A"     Vector__XXX
+ SG_ CPMVDIFF     : 8|8  @1+ (1,0) [0|50]    "mV"    Vector__XXX
+ SG_ PACKT1C      : 16|8 @1+ (1,0) [0|50]    "°C"    Vector__XXX
+ SG_ BAT12VAMPS   : 24|8 @1- (1,0) [-12|12]  "A"     Vector__XXX
+ SG_ HX           : 32|8 @1+ (1,0) [0|150]   "%"     Vector__XXX
+ SG_ ODO          : 40|16@1+ (1,0) [0|3000]  "km"    Vector__XXX
+
+BO_ 2147483650 vesc_rt4_part3 : 8 Vector__XXX
+ SG_ TP_FL        : 0|8  @1- (1,0) [-50|50]  "units" Vector__XXX
+ SG_ TP_FR        : 8|8  @1- (1,0) [-50|50]  "units" Vector__XXX
+ SG_ TP_RR        : 16|8 @1- (1,0) [-50|50]  "units" Vector__XXX
+ SG_ TP_RL        : 24|8 @1- (1,0) [-50|50]  "units" Vector__XXX
+ SG_ AMBIENT      : 32|8 @1- (1,0) [-50|50]  "°C"    Vector__XXX
+ SG_ SOH          : 40|8 @1+ (1,0) [0|100]   "%"     Vector__XXX
+ SG_ MOTORPWR     : 48|16@1+ (1,0) [0|20000] "W"     Vector__XXX
+
+BO_ 2147483651 vesc_rt4_part4 : 8 Vector__XXX
+ SG_ AUXPWR       : 0|16 @1+ (1,0) [0|450]   "W"     Vector__XXX
+ SG_ ACPWR        : 16|16 @1+ (1,0) [0|700]  "W"     Vector__XXX
+ SG_ ESTPWRAC     : 32|8  @1+ (1,0) [0|50]   "W"     Vector__XXX
+ SG_ MOTOR_TMP    : 40|8  @1- (1,0) [-20|100] "°C"   Vector__XXX
+ SG_ TORQUENM     : 48|8  @1+ (1,0) [0|200]  "Nm"    Vector__XXX
+ SG_ DRIVERAGRESSION : 56|8 @1+ (1,0) [0|10] "units" Vector__XXX
+
+
+
+BO_ 2147483652 vesc_rt4_part5 : 1 Vector__XXX
+ SG_ ESTPWRHTR    : 0|8  @1+ (1,0) [0|50]   "W"     Vector__XXX
+
+BO_ 2147483653 vesc_rt4_part6 : 8 Vector__XXX
+ SG_ RANGE_SPEC : 0|32@1+ (1,0) [0|500] "km" Vector__XXX
+
+BA_DEF_ SG_ "SPN" INT 0 524287;
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_ "DatabaseVersion" STRING ;
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "ProtocolType" STRING ;
+BA_DEF_ "DatabaseCompiler" STRING ;
+
+BA_DEF_DEF_ "VFrameFormat" "J1939PG";
+BA_DEF_DEF_ "DatabaseVersion" "";
+BA_DEF_DEF_ "BusType" "";
+BA_DEF_DEF_ "ProtocolType" "";
+BA_DEF_DEF_ "DatabaseCompiler" "";
+
+BA_ "ProtocolType" "J1939";
+BA_ "BusType" "CAN";
+BA_ "DatabaseCompiler" "CSS ELECTRONICS (WWW.CSSELECTRONICS.COM)";
+BA_ "DatabaseVersion" "1.0.0";
+
+BA_ "VFrameFormat" BO_ 2147483648 3;
+BA_ "VFrameFormat" BO_ 2147483649 3;
+BA_ "VFrameFormat" BO_ 2147483650 3;
+BA_ "VFrameFormat" BO_ 2147483651 3;
+BA_ "VFrameFormat" BO_ 2147483652 3;
+BA_ "VFrameFormat" BO_ 2147483653 3;
